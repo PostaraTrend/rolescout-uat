@@ -3,113 +3,248 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Role Scout Manifesto</title>
+<title>Role Scout, End to End UAT Pack</title>
 <style>
   :root{
-    --navy:#1F2A44;--navy-deep:#18213a;--ink:#12332e;--teal:#2AA58E;--teal-deep:#1D7A6B;
-    --cream:#F7F5EF;--mut-light:#C3CDE0;--mut-teal:#9fd8cb;--line:rgba(255,255,255,.12);
+    --navy:#1F2A44;--navy2:#28344f;--ink:#1b2338;--paper:#FAFAF7;--card:#fff;
+    --teal:#1D7A6B;--tealsoft:#e6f2ef;--amber:#B7791F;--ambersoft:#f7efdd;
+    --red:#a3342b;--redsoft:#f7e6e4;--muted:#5b6577;--line:#e4e5df;
+    --radius:14px;--shadow:0 1px 2px rgba(31,42,68,.06),0 6px 20px rgba(31,42,68,.05);
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;font-family:"Segoe UI",Inter,-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
-    line-height:1.55;color:#fff;background:var(--navy)}
-  section{min-height:100vh;display:flex;align-items:center;padding:70px 24px;position:relative}
-  .inner{max-width:900px;margin:0 auto;width:100%}
-  .seeker{background:radial-gradient(120% 120% at 15% 0%, #26345a 0%, var(--navy) 55%, var(--navy-deep) 100%)}
-  .employer{background:radial-gradient(120% 120% at 85% 0%, #1a4a41 0%, var(--ink) 55%, #0f2823 100%)}
-  .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--teal);margin-bottom:22px}
-  .eyebrow .sep{color:rgba(255,255,255,.4);margin:0 8px}
-  h1{font-size:clamp(30px,4.6vw,52px);line-height:1.1;font-weight:800;margin:0 0 24px;letter-spacing:-.01em}
-  h1 .hl{color:var(--teal)}
-  .lede{font-size:clamp(16px,1.7vw,20px);color:var(--mut-light);max-width:66ch;margin:0 0 40px}
-  .employer .lede{color:var(--mut-teal)}
-  .tenets{display:grid;gap:20px;margin:0 0 42px}
-  .tenet{border-left:2px solid var(--teal);padding:2px 0 2px 20px}
-  .tenet h3{margin:0 0 5px;font-size:clamp(16px,1.6vw,19px);font-weight:700;color:#fff}
-  .tenet p{margin:0;font-size:15px;color:var(--mut-light)}
-  .employer .tenet p{color:var(--mut-teal)}
-  .close{font-size:clamp(18px,2vw,24px);font-weight:700;line-height:1.3;margin:0 0 28px;max-width:60ch}
-  .cta{display:inline-flex;align-items:center;gap:10px;background:var(--teal-deep);color:#fff;text-decoration:none;
-    font-weight:700;font-size:16px;padding:15px 26px;border-radius:10px;transition:transform .12s,background .12s}
-  .cta:hover{background:var(--teal);transform:translateY(-1px)}
-  .cta .arrow{font-weight:900}
-  .brand{position:absolute;top:34px;left:0;right:0}
-  .brand .inner{display:flex;justify-content:space-between;align-items:center}
-  .brand .mark{font-weight:800;font-size:17px;letter-spacing:.01em}
-  .brand .tag{font-size:12px;color:rgba(255,255,255,.45)}
-  .foot{margin-top:44px;font-size:12.5px;color:rgba(255,255,255,.4)}
-  @media print{
-    body{background:#fff}
-    section{min-height:auto;page-break-after:always;padding:40px}
-    .seeker,.employer{background:#fff;color:#111}
-    .eyebrow{color:var(--teal-deep)} h1 .hl{color:var(--teal-deep)}
-    .lede,.tenet p,.employer .lede,.employer .tenet p{color:#333}
-    .tenet h3,.close{color:#111} .brand .mark{color:#111} .brand .tag,.foot{color:#666}
-    .cta{background:#fff;color:var(--teal-deep);border:1px solid var(--teal-deep)}
-  }
-
-  /* top switch */
-  .topnav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
-    padding:14px 22px;background:rgba(18,25,40,.82);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.10)}
-  .topnav .n-mark{font-weight:800;font-size:15px;color:#fff;letter-spacing:.01em}
-  .topnav .n-links a{color:#C3CDE0;text-decoration:none;font-weight:600;font-size:13.5px;margin-left:18px;padding:6px 12px;border-radius:8px}
-  .topnav .n-links a:hover{color:#fff;background:rgba(255,255,255,.08)}
-  section{scroll-margin-top:56px}
-  @media print{.topnav{display:none}}
+  body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}
+  .top{background:linear-gradient(180deg,var(--navy),var(--navy2));color:#eef1f6;padding:30px 26px 26px}
+  .top-inner,.wrap{max-width:1000px;margin:0 auto}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a9b6cf;font-weight:600;margin-bottom:10px}
+  .eyebrow .d{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-right:8px}
+  h1{margin:0 0 6px;font-size:26px;font-weight:800}
+  .top .sub{margin:0;color:#c3cde0;font-size:15px;max-width:80ch}
+  .maker{margin-top:12px;font-size:12.5px;color:#9fb0cd}
+  .wrap{padding:24px 26px 60px}
+  .meta{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 18px}
+  .meta label{font-size:12px;color:var(--muted);font-weight:600;display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em}
+  .meta input{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:9px;min-width:220px;background:#fff}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);margin-bottom:18px}
+  .intro h2{margin:0 0 8px;font-size:17px;color:var(--navy)}
+  .intro p{margin:0 0 9px;font-size:14.5px;color:#333c4d}
+  .intro ul{margin:6px 0 0;padding-left:18px}
+  .intro li{font-size:14px;color:#333c4d;margin:3px 0}
+  .progress{position:sticky;top:0;z-index:5;background:rgba(250,250,247,.96);backdrop-filter:blur(4px);border-bottom:1px solid var(--line);padding:12px 26px;margin:0 -26px 18px}
+  .bar{height:9px;background:#e9eae2;border-radius:99px;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;background:var(--teal);transition:width .25s}
+  .counts{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:7px}
+  .counts b{color:var(--ink)}
+  .counts .pc{color:var(--teal)} .counts .fc{color:var(--red)} .counts .bc{color:var(--amber)}
+  h2.area{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:26px 0 10px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+  .tc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 17px;margin:0 0 12px;box-shadow:var(--shadow)}
+  .tc.p{border-left:4px solid var(--teal)} .tc.f{border-left:4px solid var(--red)} .tc.b{border-left:4px solid var(--amber)}
+  .tc .id{font-size:11px;font-weight:700;color:var(--teal);letter-spacing:.06em}
+  .tc h3{margin:2px 0 8px;font-size:16px;color:var(--navy)}
+  .tc .lab{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin:8px 0 3px}
+  .tc .pre{font-size:13.5px;color:#465064;margin:0}
+  .tc ol{margin:3px 0 0;padding-left:20px}
+  .tc li{font-size:13.5px;color:#333c4d;margin:2px 0}
+  .tc .exp{font-size:13.5px;color:#26463f;background:var(--tealsoft);border:1px solid #cfe6e0;border-radius:8px;padding:7px 10px;margin:4px 0 0}
+  .statusrow{display:flex;gap:8px;margin:12px 0 8px;flex-wrap:wrap}
+  .statusrow button{font:inherit;font-size:13px;font-weight:600;padding:7px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}
+  .statusrow button.on.p{background:var(--teal);border-color:var(--teal);color:#fff}
+  .statusrow button.on.f{background:var(--red);border-color:var(--red);color:#fff}
+  .statusrow button.on.b{background:var(--amber);border-color:var(--amber);color:#fff}
+  .tc textarea{width:100%;min-height:52px;font:inherit;font-size:13.5px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;resize:vertical;background:#fff}
+  .send{background:var(--navy);color:#eef1f6;border-radius:var(--radius);padding:20px 22px;margin-top:26px}
+  .send h2{margin:0 0 8px;font-size:18px;color:#fff}
+  .send p{margin:0 0 12px;font-size:14px;color:#c3cde0}
+  .send .btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .send button{font:inherit;font-size:14px;font-weight:700;padding:11px 18px;border-radius:9px;border:0;cursor:pointer}
+  .send .email{background:var(--teal);color:#fff}
+  .send .copy{background:#fff;color:var(--navy)}
+  .send textarea{width:100%;min-height:150px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:10px;border-radius:9px;border:1px solid #37435f;background:#12192b;color:#dfe6f2}
+  footer{max-width:1000px;margin:0 auto;padding:20px 26px 50px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+  footer .mk{font-weight:700;color:var(--navy)}
 </style>
 </head>
 <body>
-<nav class="topnav">
-  <span class="n-mark">Role Scout Manifesto</span>
-  <span class="n-links"><a href="#seekers">For seekers</a><a href="#employers">For employers</a></span>
-</nav>
+<header class="top"><div class="top-inner">
+  <div class="eyebrow"><span class="d"></span>User Acceptance Testing &nbsp;&middot;&nbsp; End to end &nbsp;&middot;&nbsp; v1.0</div>
+  <h1>Role Scout, End to End UAT Pack</h1>
+  <p class="sub">A structured pass through every feature of Role Scout, for an independent tester. Mark each case Pass, Fail, or Blocked, add a note, and send the results at the end. Your progress saves in this browser automatically.</p>
+  <div class="maker">Role Scout, a PostaraTrend Technologies Inc. product</div>
+</div></header>
 
+<div class="wrap">
 
-<!-- ===================== SEEKER ===================== -->
-<section class="seeker" id="seekers">
-  <div class="brand"><div class="inner"><span class="mark">Role Scout</span><span class="tag">A PostaraTrend product</span></div></div>
-  <div class="inner">
-    <div class="eyebrow">The Role Scout Manifesto <span class="sep">/</span> For the job seeker</div>
-    <h1>You are not a pile of keywords.<br>You are someone worth <span class="hl">believing</span>.</h1>
-    <p class="lede">The job hunt has become a shouting match. The tools promise to fire your resume at a thousand roles, to stuff it with words a machine wants to hear, to invent whatever it takes to slip past the filter. And it is not working. Employers stopped trusting resumes a long time ago, and the louder everyone shouts, the less any of it means. Role Scout is built on the opposite bet: the way to stand out is not to be louder, it is to be believable.</p>
-
-    <div class="tenets">
-      <div class="tenet"><h3>Your resume, your word</h3><p>Every line is read back to you, and you confirm it is true. Nothing is written for you, and nothing is invented. What an employer reads is what you stand behind.</p></div>
-      <div class="tenet"><h3>It will not lie for you, and that protects you</h3><p>When a role asks for something you do not have, Role Scout refuses to fake it. You will never have to defend a claim that was not yours.</p></div>
-      <div class="tenet"><h3>It writes with you, then proves it</h3><p>Your resume is tailored to each role from your attested facts, and your cover letter is written for you and checked claim by claim. Sharp, and still true.</p></div>
-      <div class="tenet"><h3>Your claims become checkable</h3><p>You share a link an employer can open to verify your resume against what you attested. Your record stops being words on a page and becomes something they can trust.</p></div>
-      <div class="tenet"><h3>The silence ends</h3><p>For the first time, you see when an employer opens your resume, and you learn when the verification made them take it more seriously.</p></div>
-      <div class="tenet"><h3>Your work gets a witness</h3><p>A former manager or a colleague can confirm a line with one tap. Your truth no longer rests on your word alone.</p></div>
-      <div class="tenet"><h3>We are honest with you too</h3><p>No invented scores, no pressure, no dark patterns. If the results are thin, we say so plainly, because that is the only way trust works.</p></div>
-    </div>
-
-    <p class="close">Stop trying to beat the system. Become the one person in the stack it cannot doubt. Build a resume that gets believed.</p>
-    <a class="cta" href="https://rolescout-postaratrend.lovable.app/free-check">Start free <span class="arrow">&rsaquo;</span></a>
-    <div class="foot">Free during launch at rolescout-postaratrend.lovable.app</div>
+  <div class="meta">
+    <div><label>Tester name</label><input id="tester" placeholder="Your name"></div>
+    <div><label>Date</label><input id="tdate" placeholder="Aug 22 2026"></div>
+    <div><label>Environment</label><input id="tenv" value="https://rolescout-postaratrend.lovable.app"></div>
   </div>
-</section>
 
-<!-- ===================== EMPLOYER ===================== -->
-<section class="employer" id="employers">
-  <div class="brand"><div class="inner"><span class="mark">Role Scout</span><span class="tag">A PostaraTrend product</span></div></div>
-  <div class="inner">
-    <div class="eyebrow">The Role Scout Manifesto <span class="sep">/</span> For the employer</div>
-    <h1>You have read a thousand resumes.<br>Here is one you can actually <span class="hl">trust</span>.</h1>
-    <p class="lede">You already know the problem. Every resume looks impressive now, and that is exactly why none of them mean much. Anyone can generate the perfect candidate on demand, so you are left squinting at claims you have no way to check, discounting the strong along with the inflated. A Role Scout applicant is different, on purpose.</p>
-
-    <div class="tenets">
-      <div class="tenet"><h3>Every line is attested</h3><p>The person confirmed each claim is true, on the record, before it ever reached you. You are reading what they stand behind, not what a tool decided would sell.</p></div>
-      <div class="tenet"><h3>Nothing was invented</h3><p>Role Scout refuses to fabricate. When a role asked for something the person did not have, it declined rather than fake it. What is missing is honest, and what is there is real.</p></div>
-      <div class="tenet"><h3>You can verify it yourself</h3><p>Open the link and confirm the resume against the exact version the person attested. Every line traces back to something they claimed as true. Nothing taken on faith.</p></div>
-      <div class="tenet"><h3>Some claims carry a witness</h3><p>A former manager or colleague may have confirmed a specific line. That is proof from a third party, not another self report.</p></div>
-      <div class="tenet"><h3>It rewards the trait you are hiring for</h3><p>Role Scout only helps people who are willing to stand behind their record. By design, the applicants it produces are the honest ones.</p></div>
-    </div>
-
-    <p class="close">Spend less time second guessing and more time on people who are exactly who they say they are. When you see a resume verified by Role Scout, you can believe it.</p>
-    <a class="cta" href="https://rolescout-postaratrend.lovable.app">See how verification works <span class="arrow">&rsaquo;</span></a>
-    <div class="foot">Learn more at postaratrend.ca</div>
+  <div class="intro">
+    <h2>What Role Scout is, in one read</h2>
+    <p>Role Scout is a job search tool built on a single idea: instead of helping a person fire more applications into a crowded pile, it helps a person build a resume an employer can actually trust and verify. Most tools optimise for volume. Role Scout optimises for being believed.</p>
+    <p>The person owns every claim. Each line of the resume is attested by the person as true. The tool then matches them to real open roles, tailors the resume using only what was attested and refuses rather than invent, and writes cover letters checked claim by claim. The person can share a link an employer opens to verify the resume, and can see when it was opened. An employer can say, in one tap, whether verification changed how they read the application. And a specific line can be confirmed by a former manager or colleague, so trust is not only the person's own word.</p>
+    <p>This pack asks you to exercise all of that, end to end. Where something is honest by design, for example a lean match pool at launch, or a marker that refuses to appear unless a claim was genuinely confirmed, that honest behaviour is the expected result, not a defect.</p>
+    <ul>
+      <li>Please test in a normal signed in session, and use a private or incognito window wherever a case says to act as an employer or an outside confirmer.</li>
+      <li>Record exactly what you saw in the notes, especially for any Fail or Blocked, so the team can reproduce it.</li>
+    </ul>
+    <p style="margin-top:13px"><strong>Open the app to test:</strong> <a href="https://rolescout-postaratrend.lovable.app" target="_blank" rel="noopener" style="color:var(--teal);font-weight:600;text-decoration:underline">https://rolescout-postaratrend.lovable.app</a></p>
+    <p style="margin:5px 0 0"><strong>Free resume check, no login:</strong> <a href="https://rolescout-postaratrend.lovable.app/free-check" target="_blank" rel="noopener" style="color:var(--teal);font-weight:600;text-decoration:underline">https://rolescout-postaratrend.lovable.app/free-check</a></p>
   </div>
-</section>
 
+  <div class="progress">
+    <div class="bar"><i id="pbar"></i></div>
+    <div class="counts">
+      <span><b id="cRun">0</b> of <b id="cTot">0</b> run</span>
+      <span class="pc">Pass <b id="cPass">0</b></span>
+      <span class="fc">Fail <b id="cFail">0</b></span>
+      <span class="bc">Blocked <b id="cBlk">0</b></span>
+    </div>
+  </div>
+
+  <div id="cases"></div>
+
+  <div class="send">
+    <h2>Send your results</h2>
+    <p>When you are done, compile the results below, then send them. If the email opens with anything missing, use Copy results and paste it into an email to admin@postaratrend.ca.</p>
+    <div class="btns">
+      <button class="copy" onclick="compile()">Compile results</button>
+      <button class="copy" onclick="copyResults()">Copy results</button>
+      <button class="email" onclick="emailResults()">Email results to PostaraTrend</button>
+    </div>
+    <textarea id="report" placeholder="Click Compile results to build your report here."></textarea>
+  </div>
+
+</div>
+
+<footer>
+  <div class="mk">PostaraTrend Technologies Inc.</div>
+  Role Scout End to End UAT Pack, version 1.0. Results go to admin@postaratrend.ca. Progress is saved only in this browser.
+</footer>
+
+<script>
+const CASES = [
+ {a:"1. Free resume check (public, no account)", items:[
+   {id:"TC-01",t:"Run a free resume check",pre:"Open the public free check page while signed out.",steps:["Go to /free-check.","Upload a resume file, or paste resume text.","Run the free check."],exp:"An honest structural read appears. There is no invented score and no invented content."},
+   {id:"TC-02",t:"Optional result email",pre:"On the free check page.",steps:["Enter an email in the optional field.","Run a check."],exp:"If email sending is switched on, a result email arrives and the page confirms it was sent. If it is not switched on, the page does not claim an email was sent. Either is acceptable."},
+   {id:"TC-03",t:"Landing page and demo link",pre:"On the free check page.",steps:["Read the header and the value points.","Click See how Role Scout works."],exp:"The page explains the value clearly and the link opens the marketing or how it works page."},
+ ]},
+ {a:"2. Account and attestation", items:[
+   {id:"TC-04",t:"Create account and sign in",pre:"Signed out.",steps:["Create an account or sign in.","Reach the signed in home."],exp:"Sign in succeeds and private pages become reachable."},
+   {id:"TC-05",t:"Upload and attest a resume",pre:"Signed in, on the Resume screen.",steps:["Upload a resume.","Review the parsed lines.","Attest that the lines are true."],exp:"Lines are shown individually and can be attested. The resume becomes the attested source."},
+ ]},
+ {a:"3. Matching", items:[
+   {id:"TC-06",t:"See matched roles",pre:"Signed in with an attested resume.",steps:["Open Matches.","Review the matched roles and their scores."],exp:"Real roles appear with honest scores. If the pool is lean at launch, the app says so plainly rather than padding the list."},
+ ]},
+ {a:"4. Tailoring and refusal", items:[
+   {id:"TC-07",t:"Tailor a resume to a role",pre:"On a match.",steps:["Tailor the resume for the role.","Read the tailored lines and the change tags."],exp:"Tailoring rephrases and reorders only what was attested. Nothing new is invented. Change tags such as reworded or merged are shown honestly."},
+   {id:"TC-08",t:"Refusal on an unattested claim",pre:"A role asks for something not in the attested resume.",steps:["Attempt to have the tool add or imply that claim."],exp:"The tool declines rather than invent the claim. The refusal is clear and the resume stays honest."},
+   {id:"TC-09",t:"Verified cover letter",pre:"On a match.",steps:["Generate a cover letter.","Read it against the resume."],exp:"Every claim in the letter traces to attested content. Nothing is invented."},
+ ]},
+ {a:"5. Resume output", items:[
+   {id:"TC-10",t:"On screen resume preview",pre:"On a tailored resume.",steps:["View the on screen preview."],exp:"The resume reads cleanly. No internal label such as the word OTHER appears as a heading."},
+   {id:"TC-11",t:"Download PDF and Word",pre:"On a tailored resume.",steps:["Download the PDF.","Download the Word file.","Open both."],exp:"Both render cleanly with real headings, no OTHER label, and the verification footer at the end. The wording matches the on screen preview."},
+ ]},
+ {a:"6. Verification link and view signal", items:[
+   {id:"TC-12",t:"Enable sharing and open the link",pre:"On a verified tailored resume.",steps:["Enable sharing and copy the link.","Open the link in a private window."],exp:"The employer view shows the verified banner and the resume. It does not expose account controls."},
+   {id:"TC-13",t:"Opened count and self view guard",pre:"Sharing enabled.",steps:["Open the link once in a private window.","Return to the resume as yourself.","Also open the link while signed in as yourself."],exp:"The opened count increases for the outside view and shows a last opened time. Opening it as yourself does not increase the count."},
+   {id:"TC-14",t:"Opens over time chart",pre:"At least one outside open recorded.",steps:["Open the Applications page.","Read the opens over time chart."],exp:"The chart shows real opens over time with an honest total. With no opens it shows a quiet message, not an empty chart frame."},
+ ]},
+ {a:"7. Employer reaction", items:[
+   {id:"TC-15",t:"Employer taps a reaction",pre:"On the shared resume in a private window.",steps:["Find the reaction prompt below the resume.","Tap one option."],exp:"A thank you replaces the buttons. The reaction is recorded and the tester is not asked again in that session."},
+   {id:"TC-16",t:"Seeker sees the credibility signal",pre:"At least one trust more reaction recorded.",steps:["As yourself, open the tailored resume and the Applications page."],exp:"A quiet line reads that a number of employers found the resume more credible. It appears only when the real count is above zero, and never invents a number."},
+ ]},
+ {a:"8. Application tracker", items:[
+   {id:"TC-17",t:"Add and update an application",pre:"Signed in, on the Applications page.",steps:["Use the searchable picker to add a role you applied to.","Set a status.","Type a note, then refresh the page."],exp:"The application is added, the status is set, and the note persists after a refresh."},
+   {id:"TC-18",t:"Opened signal on a tracker row",pre:"A tracked application whose link has been opened.",steps:["Read the application row."],exp:"The row shows the opened count and last opened, and, if applicable, the credibility line. A row with no opens shows a quiet not opened yet."},
+ ]},
+ {a:"9. Line confirmation (optional)", items:[
+   {id:"TC-19",t:"Seeker requests a confirmation",pre:"On the Resume screen, on an attested line.",steps:["Tap Ask someone to confirm this.","Choose a relationship, for example former manager.","Copy the private link that appears."],exp:"A private link is generated and the line shows a pending state. The seeker sends the link themselves."},
+   {id:"TC-20",t:"Confirmer opens the private link",pre:"Use the private link in a private window.",steps:["Open the link.","Read what is shown."],exp:"Only that one line is shown, along with who is asking and the relationship. No other part of the resume is visible. There are confirm and decline options."},
+   {id:"TC-21",t:"Confirmation shows on the seeker view",pre:"After confirming in the private window.",steps:["Return to the Resume screen as yourself."],exp:"The line reads Confirmed by a former manager. Declining or not responding leaves the line simply as it was, never weakened."},
+   {id:"TC-22",t:"Confirmed marker on the employer view",pre:"A confirmed line whose wording is shown on the shared resume.",steps:["Open the shared resume in a private window.","Find the confirmed line."],exp:"Where the shown wording matches what was confirmed, the employer sees Confirmed by a former manager. A line reworded by tailoring, or confirmed on a different version, does not mark, by design, so it never overclaims. Record which you observed."},
+   {id:"TC-23",t:"Self confirmation is refused",pre:"Signed in as yourself.",steps:["Open your own confirmation link while signed in as yourself.","Attempt to confirm."],exp:"The system does not record a confirmation from the seeker on their own line."},
+ ]},
+ {a:"10. Trust, data, and honest defaults", items:[
+   {id:"TC-24",t:"Data ownership",pre:"Signed in.",steps:["Locate the data and deletion controls or messaging.","Read what the app states about storage and deletion."],exp:"The app states the person owns their data and can delete it, and that resumes are stored in Canada."},
+   {id:"TC-25",t:"Honest empty states, no dark patterns",pre:"A fresh area with no data yet.",steps:["View an empty tracker, a resume with no reactions, and a resume with no confirmations."],exp:"Empty states are quiet and honest. Nothing is fabricated to look impressive, and there are no countdowns or pressure tactics."},
+ ]},
+];
+
+const KEY="rolescout_uat_v1";
+let state=JSON.parse(localStorage.getItem(KEY)||"{}");
+function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+function meta(id){return document.getElementById(id);}
+["tester","tdate","tenv"].forEach(k=>{});
+
+function render(){
+  const root=document.getElementById("cases");
+  let html="", total=0;
+  CASES.forEach(group=>{
+    html+='<h2 class="area">'+group.a+'</h2>';
+    group.items.forEach(c=>{
+      total++;
+      const st=(state[c.id]&&state[c.id].s)||"";
+      const nt=(state[c.id]&&state[c.id].n)||"";
+      const cls=st==="pass"?"p":st==="fail"?"f":st==="blocked"?"b":"";
+      html+='<div class="tc '+cls+'" id="wrap_'+c.id+'">';
+      html+='<div class="id">'+c.id+'</div><h3>'+c.t+'</h3>';
+      html+='<div class="lab">Preconditions</div><p class="pre">'+c.pre+'</p>';
+      html+='<div class="lab">Steps</div><ol>'+c.steps.map(x=>'<li>'+x+'</li>').join("")+'</ol>';
+      html+='<div class="lab">Expected result</div><div class="exp">'+c.exp+'</div>';
+      html+='<div class="statusrow">'
+        +'<button class="p '+(st==="pass"?"on":"")+'" onclick="setS(\''+c.id+'\',\'pass\')">Pass</button>'
+        +'<button class="f '+(st==="fail"?"on":"")+'" onclick="setS(\''+c.id+'\',\'fail\')">Fail</button>'
+        +'<button class="b '+(st==="blocked"?"on":"")+'" onclick="setS(\''+c.id+'\',\'blocked\')">Blocked</button>'
+        +'</div>';
+      html+='<textarea placeholder="Notes, and for any Fail or Blocked what you saw and how to reproduce it" oninput="setN(\''+c.id+'\',this.value)">'+nt.replace(/</g,"&lt;")+'</textarea>';
+      html+='</div>';
+    });
+  });
+  root.innerHTML=html;
+  meta("cTot").textContent=total;
+  refresh();
+}
+function setS(id,s){ state[id]=state[id]||{}; state[id].s=(state[id].s===s?"":s); save();
+  const w=document.getElementById("wrap_"+id);
+  w.className="tc "+(state[id].s==="pass"?"p":state[id].s==="fail"?"f":state[id].s==="blocked"?"b":"");
+  w.querySelectorAll(".statusrow button").forEach(b=>b.classList.remove("on"));
+  if(state[id].s){ const map={pass:"p",fail:"f",blocked:"b"}; w.querySelector(".statusrow button."+map[state[id].s]).classList.add("on"); }
+  refresh();
+}
+function setN(id,v){ state[id]=state[id]||{}; state[id].n=v; save(); }
+function refresh(){
+  let tot=0,run=0,pass=0,fail=0,blk=0;
+  CASES.forEach(g=>g.items.forEach(c=>{ tot++; const s=state[c.id]&&state[c.id].s; if(s){run++; if(s==="pass")pass++; if(s==="fail")fail++; if(s==="blocked")blk++;} }));
+  meta("cRun").textContent=run; meta("cPass").textContent=pass; meta("cFail").textContent=fail; meta("cBlk").textContent=blk;
+  document.getElementById("pbar").style.width=(tot?Math.round(run/tot*100):0)+"%";
+}
+["tester","tdate","tenv"].forEach(k=>{ const el=meta(k); el.value=(state["_"+k]||el.value); el.addEventListener("input",()=>{state["_"+k]=el.value;save();}); });
+
+function buildReport(){
+  let out="ROLE SCOUT END TO END UAT RESULTS\n";
+  out+="Tester: "+(meta("tester").value||"(not given)")+"\n";
+  out+="Date: "+(meta("tdate").value||"(not given)")+"\n";
+  out+="Environment: "+(meta("tenv").value||"")+"\n";
+  let tot=0,pass=0,fail=0,blk=0,run=0;
+  CASES.forEach(g=>g.items.forEach(c=>{tot++;const s=state[c.id]&&state[c.id].s;if(s){run++;if(s==="pass")pass++;if(s==="fail")fail++;if(s==="blocked")blk++;}}));
+  out+="Summary: "+run+" of "+tot+" run. Pass "+pass+", Fail "+fail+", Blocked "+blk+".\n";
+  CASES.forEach(g=>{ out+="\n"+g.a+"\n";
+    g.items.forEach(c=>{ const d=state[c.id]||{}; const s=(d.s||"not run").toUpperCase();
+      out+="  ["+s+"] "+c.id+" "+c.t+"\n";
+      if(d.n&&d.n.trim()) out+="      note: "+d.n.trim()+"\n";
+    });
+  });
+  return out;
+}
+function compile(){ document.getElementById("report").value=buildReport(); }
+function copyResults(){ compile(); const t=document.getElementById("report"); t.select();
+  navigator.clipboard.writeText(t.value).then(()=>alert("Results copied. Paste them into an email to admin@postaratrend.ca")).catch(()=>alert("Select the text and copy it manually.")); }
+function emailResults(){ compile(); const body=encodeURIComponent(document.getElementById("report").value);
+  const subj=encodeURIComponent("Role Scout UAT Results, "+(meta("tester").value||"tester"));
+  window.location.href="mailto:admin@postaratrend.ca?subject="+subj+"&body="+body;
+}
+render();
+</script>
 </body>
 </html>
