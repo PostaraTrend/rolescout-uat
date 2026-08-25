@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Role Scout Manifesto</title>
+<style>
+  :root{
+    --navy:#1F2A44;--navy-deep:#18213a;--ink:#12332e;--teal:#2AA58E;--teal-deep:#1D7A6B;
+    --cream:#F7F5EF;--mut-light:#C3CDE0;--mut-teal:#9fd8cb;--line:rgba(255,255,255,.12);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",Inter,-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;color:#fff;background:var(--navy)}
+  section{min-height:100vh;display:flex;align-items:center;padding:70px 24px;position:relative}
+  .inner{max-width:900px;margin:0 auto;width:100%}
+  .seeker{background:radial-gradient(120% 120% at 15% 0%, #26345a 0%, var(--navy) 55%, var(--navy-deep) 100%)}
+  .employer{background:radial-gradient(120% 120% at 85% 0%, #1a4a41 0%, var(--ink) 55%, #0f2823 100%)}
+  .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--teal);margin-bottom:22px}
+  .eyebrow .sep{color:rgba(255,255,255,.4);margin:0 8px}
+  h1{font-size:clamp(30px,4.6vw,52px);line-height:1.1;font-weight:800;margin:0 0 24px;letter-spacing:-.01em}
+  h1 .hl{color:var(--teal)}
+  .lede{font-size:clamp(16px,1.7vw,20px);color:var(--mut-light);max-width:66ch;margin:0 0 40px}
+  .employer .lede{color:var(--mut-teal)}
+  .tenets{display:grid;gap:20px;margin:0 0 42px}
+  .tenet{border-left:2px solid var(--teal);padding:2px 0 2px 20px}
+  .tenet h3{margin:0 0 5px;font-size:clamp(16px,1.6vw,19px);font-weight:700;color:#fff}
+  .tenet p{margin:0;font-size:15px;color:var(--mut-light)}
+  .employer .tenet p{color:var(--mut-teal)}
+  .close{font-size:clamp(18px,2vw,24px);font-weight:700;line-height:1.3;margin:0 0 28px;max-width:60ch}
+  .cta{display:inline-flex;align-items:center;gap:10px;background:var(--teal-deep);color:#fff;text-decoration:none;
+    font-weight:700;font-size:16px;padding:15px 26px;border-radius:10px;transition:transform .12s,background .12s}
+  .cta:hover{background:var(--teal);transform:translateY(-1px)}
+  .cta .arrow{font-weight:900}
+  .brand{position:absolute;top:34px;left:0;right:0}
+  .brand .inner{display:flex;justify-content:space-between;align-items:center}
+  .brand .mark{font-weight:800;font-size:17px;letter-spacing:.01em}
+  .brand .tag{font-size:12px;color:rgba(255,255,255,.45)}
+  .foot{margin-top:44px;font-size:12.5px;color:rgba(255,255,255,.4)}
+  @media print{
+    body{background:#fff}
+    section{min-height:auto;page-break-after:always;padding:40px}
+    .seeker,.employer{background:#fff;color:#111}
+    .eyebrow{color:var(--teal-deep)} h1 .hl{color:var(--teal-deep)}
+    .lede,.tenet p,.employer .lede,.employer .tenet p{color:#333}
+    .tenet h3,.close{color:#111} .brand .mark{color:#111} .brand .tag,.foot{color:#666}
+    .cta{background:#fff;color:var(--teal-deep);border:1px solid var(--teal-deep)}
+  }
+
+  /* top switch */
+  .topnav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 22px;background:rgba(18,25,40,.82);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.10)}
+  .topnav .n-mark{font-weight:800;font-size:15px;color:#fff;letter-spacing:.01em}
+  .topnav .n-links a{color:#C3CDE0;text-decoration:none;font-weight:600;font-size:13.5px;margin-left:18px;padding:6px 12px;border-radius:8px}
+  .topnav .n-links a:hover{color:#fff;background:rgba(255,255,255,.08)}
+  section{scroll-margin-top:56px}
+  @media print{.topnav{display:none}}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <span class="n-mark">Role Scout Manifesto</span>
+  <span class="n-links"><a href="#seekers">For seekers</a><a href="#employers">For employers</a></span>
+</nav>
+
+
+<!-- ===================== SEEKER ===================== -->
+<section class="seeker" id="seekers">
+  <div class="brand"><div class="inner"><span class="mark">Role Scout</span><span class="tag">A PostaraTrend product</span></div></div>
+  <div class="inner">
+    <div class="eyebrow">The Role Scout Manifesto <span class="sep">/</span> For the job seeker</div>
+    <h1>You are not a pile of keywords.<br>You are someone worth <span class="hl">believing</span>.</h1>
+    <p class="lede">The job hunt has become a shouting match. The tools promise to fire your resume at a thousand roles, to stuff it with words a machine wants to hear, to invent whatever it takes to slip past the filter. And it is not working. Employers stopped trusting resumes a long time ago, and the louder everyone shouts, the less any of it means. Role Scout is built on the opposite bet: the way to stand out is not to be louder, it is to be believable.</p>
+
+    <div class="tenets">
+      <div class="tenet"><h3>Your resume, your word</h3><p>Every line is read back to you, and you confirm it is true. Nothing is written for you, and nothing is invented. What an employer reads is what you stand behind.</p></div>
+      <div class="tenet"><h3>It will not lie for you, and that protects you</h3><p>When a role asks for something you do not have, Role Scout refuses to fake it. You will never have to defend a claim that was not yours.</p></div>
+      <div class="tenet"><h3>It writes with you, then proves it</h3><p>Your resume is tailored to each role from your attested facts, and your cover letter is written for you and checked claim by claim. Sharp, and still true.</p></div>
+      <div class="tenet"><h3>Your claims become checkable</h3><p>You share a link an employer can open to verify your resume against what you attested. Your record stops being words on a page and becomes something they can trust.</p></div>
+      <div class="tenet"><h3>The silence ends</h3><p>For the first time, you see when an employer opens your resume, and you learn when the verification made them take it more seriously.</p></div>
+      <div class="tenet"><h3>Your work gets a witness</h3><p>A former manager or a colleague can confirm a line with one tap. Your truth no longer rests on your word alone.</p></div>
+      <div class="tenet"><h3>We are honest with you too</h3><p>No invented scores, no pressure, no dark patterns. If the results are thin, we say so plainly, because that is the only way trust works.</p></div>
+    </div>
+
+    <p class="close">Stop trying to beat the system. Become the one person in the stack it cannot doubt. Build a resume that gets believed.</p>
+    <a class="cta" href="https://rolescout-postaratrend.lovable.app/free-check">Start free <span class="arrow">&rsaquo;</span></a>
+    <div class="foot">Free during launch at rolescout-postaratrend.lovable.app</div>
+  </div>
+</section>
+
+<!-- ===================== EMPLOYER ===================== -->
+<section class="employer" id="employers">
+  <div class="brand"><div class="inner"><span class="mark">Role Scout</span><span class="tag">A PostaraTrend product</span></div></div>
+  <div class="inner">
+    <div class="eyebrow">The Role Scout Manifesto <span class="sep">/</span> For the employer</div>
+    <h1>You have read a thousand resumes.<br>Here is one you can actually <span class="hl">trust</span>.</h1>
+    <p class="lede">You already know the problem. Every resume looks impressive now, and that is exactly why none of them mean much. Anyone can generate the perfect candidate on demand, so you are left squinting at claims you have no way to check, discounting the strong along with the inflated. A Role Scout applicant is different, on purpose.</p>
+
+    <div class="tenets">
+      <div class="tenet"><h3>Every line is attested</h3><p>The person confirmed each claim is true, on the record, before it ever reached you. You are reading what they stand behind, not what a tool decided would sell.</p></div>
+      <div class="tenet"><h3>Nothing was invented</h3><p>Role Scout refuses to fabricate. When a role asked for something the person did not have, it declined rather than fake it. What is missing is honest, and what is there is real.</p></div>
+      <div class="tenet"><h3>You can verify it yourself</h3><p>Open the link and confirm the resume against the exact version the person attested. Every line traces back to something they claimed as true. Nothing taken on faith.</p></div>
+      <div class="tenet"><h3>Some claims carry a witness</h3><p>A former manager or colleague may have confirmed a specific line. That is proof from a third party, not another self report.</p></div>
+      <div class="tenet"><h3>It rewards the trait you are hiring for</h3><p>Role Scout only helps people who are willing to stand behind their record. By design, the applicants it produces are the honest ones.</p></div>
+    </div>
+
+    <p class="close">Spend less time second guessing and more time on people who are exactly who they say they are. When you see a resume verified by Role Scout, you can believe it.</p>
+    <a class="cta" href="https://rolescout-postaratrend.lovable.app">See how verification works <span class="arrow">&rsaquo;</span></a>
+    <div class="foot">Learn more at postaratrend.ca</div>
+  </div>
+</section>
+
+</body>
+</html>
